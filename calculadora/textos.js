@@ -115,7 +115,7 @@
     "O governo deixou fazer. Se existe contrato ou algo funcionando, você ainda não sabe."
    ]
   },
-  "entendi": "Entendi {n} {uni}."
+  "ambiguo": "\"{t}\" pode ser lido de dois jeitos. Qual é o da notícia?"
  },
  "en": {
   "titulo": "AI power, counted in homes",
@@ -193,7 +193,7 @@
    ],
    "anunciado": [
     "Just an announcement for now",
-    "You found no sign that it's running, under contract, or approved. Treat the number as the announcer's estimate."
+    "You found no sign that it's running, under contract, or approved. Treat the number as an estimate from whoever announced it."
    ],
    "semresposta": [
     "It’s too soon to tell",
@@ -232,7 +232,7 @@
     "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
    ]
   },
-  "entendi": "I read that as {n} {uni}."
+  "ambiguo": "\"{t}\" can be read two ways. Which one does the news story mean?"
  },
  "es": {
   "titulo": "¿Cuántas casas gasta la IA?",
@@ -275,7 +275,7 @@
   "perguntas": [
    "¿Cuál es la potencia total del proyecto, en MW, y cuánta se pondrá en funcionamiento en la primera etapa?",
    "¿De dónde viene la energía? ¿Ya se aprobó la conexión a la red eléctrica?",
-   "¿Quién paga las obras en la red eléctrica: la empresa o todos a través del factura de luz?",
+   "¿Quién paga las obras en la red eléctrica: la empresa o todos a través de la factura de luz?",
    "¿Qué pasa con el centro de datos si falta energía en la región? ¿Reduce su consumo?",
    "¿Cuánta agua usa el sistema de enfriamiento al día y de dónde viene?",
    "¿Cuántos empleos quedan cuando termina la obra?",
@@ -349,6 +349,6 @@
     "El gobierno dio permiso para hacerlo. Todavía no sabes si hay un contrato o si ya hay algo funcionando."
    ]
   },
-  "entendi": "Interpreté {n} {uni}."
+  "ambiguo": "\"{t}\" se puede leer de dos maneras. ¿Cuál es la de la noticia?"
  }
 });

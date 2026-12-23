@@ -74,7 +74,7 @@
   ],
   "anunciado": [
    "Just an announcement for now",
-   "You found no sign that it's running, under contract, or approved. Treat the number as the announcer's estimate."
+   "You found no sign that it's running, under contract, or approved. Treat the number as an estimate from whoever announced it."
   ],
   "semresposta": [
    "It’s too soon to tell",
@@ -113,5 +113,5 @@
    "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
   ]
  },
- "entendi": "I read that as {n} {uni}."
+ "ambiguo": "\"{t}\" can be read two ways. Which one does the news story mean?"
 }

@@ -37,8 +37,8 @@ I’m going to paste a news story about an AI data center. Use only what’s in 
 | A 100 MW AI data center = 100,000 homes. The largest one under construction = 20 times as many. | [International Energy Agency, Energy and AI, 2025](https://www.iea.org/reports/energy-and-ai/executive-summary) |
 | Up to seven years to connect a large data center to the power grid in Northern Virginia | [Data Center Knowledge, August 2024](https://datacenterknowledge.com/energy-power-supply/data-centers-face-seven-year-wait-for-power-hookups-in-virginia) |
 | A solar cell production line costing more than €60 million. Singulus had €48.3 million in sales in 2025. | [Interesting Engineering, November 2026](https://interestingengineering.com/energy/spacex-singulus-hjt-solar-cell-production-line) |
-| Up to 1 million satellites approved | [Via Satellite, 25/11/2026](https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/) |
-| 100 GW in space = 800 GW on Earth | An estimate by [Elon Musk, 11/11/2026](https://teslanorth.com/2026/11/11/musk-space-solar-100gw-800gw-earth/), still unproven |
+| Up to 1 million satellites approved | [Via Satellite, November 25, 2026](https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/) |
+| 100 GW in space = 800 GW on Earth | An estimate by [Elon Musk, November 11, 2026](https://teslanorth.com/2026/11/11/musk-space-solar-100gw-800gw-earth/), still unproven |
 
 Nothing from the plan is in orbit. INEMA has no ties to these companies.
 
@@ -51,8 +51,8 @@ You can use the calculator without installing anything. To run or edit it on you
 ```bash
 git clone https://github.com/inematds/quantas-casas-gasta-a-ia.git
 cd quantas-casas-gasta-a-ia
-python3 -m http.server 8000      # open http://localhost:8000/calculadora/
-node --test tests/*.test.js      # 14 tests, less than 1 second
+python3 -m http.server 8000      # open http://localhost:8000/calculadora/?lang=en
+node --test tests/*.test.js      # 15 tests, less than 1 second
 ```
 
 You need a browser. Running the tests requires Node 20 or later. There are no dependencies, AI tools, or APIs.
@@ -63,7 +63,7 @@ You need a browser. Running the tests requires Node 20 or later. There are no de
 
 - 730 is the average number of hours in a month (8,760 ÷ 12). The estimate assumes full power the whole time, so it shows the upper limit.
 - The result is rounded to three significant digits. The calculation details show the unrounded value.
-- For the power rating and the homes in your city, `1.000` and `1,000` both mean one thousand in every language, and the screen shows the power it read.
+- A power rating like `1,500` can mean 1,500 or 1.5, so the screen asks which one before showing the result. For the homes in your city, only whole numbers are accepted.
 - For the usage on your bill, periods and commas follow the selected language. In Portuguese, `1.200` means one thousand two hundred and `200,000` means two hundred. English reverses the separators. In Spanish, either separator is accepted for thousands.
 - If you enter less than 10 or more than 5,000 kWh, the calculator asks you to check the number.
 - 100 MW ÷ 100,000 homes works out to 730 kWh per home per month. This works backward from the agency’s comparison, assuming full power.
@@ -83,7 +83,7 @@ You need a browser. Running the tests requires Node 20 or later. There are no de
 | `calculadora/conta.js` | Calculation and claim categories (browser and Node) |
 | `calculadora/textos.js` | Generated text in all three languages |
 | `ferramentas/` | Text for each language and the script that combines it |
-| `tests/conta.test.js` | 14 tests covering number parsing, the calculation, city input, rounding, claim categories, and languages |
+| `tests/conta.test.js` | 15 tests covering number parsing, the calculation, city input, rounding, claim categories, and languages |
 | `PLAYBOOK.md` | How to build it from scratch (in Portuguese) |
 | `guia/` | The guide (GitHub Pages) in Portuguese, English (`en/`), and Spanish (`es/`) |
 

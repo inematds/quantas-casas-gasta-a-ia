@@ -55,7 +55,7 @@ Não precisa instalar para usar. Para rodar ou mudar na sua máquina:
 git clone https://github.com/inematds/quantas-casas-gasta-a-ia.git
 cd quantas-casas-gasta-a-ia
 python3 -m http.server 8000      # abra http://localhost:8000/calculadora/
-node --test tests/*.test.js      # 14 testes, menos de 1 segundo
+node --test tests/*.test.js      # 15 testes, menos de 1 segundo
 ```
 
 Pré-requisitos: um navegador. Para os testes, Node 20 ou mais novo. Nenhuma dependência, nenhuma IA e nenhuma API.
@@ -66,7 +66,7 @@ Pré-requisitos: um navegador. Para os testes, Node 20 ou mais novo. Nenhuma dep
 
 - 730 é a média de horas por mês (8.760 ÷ 12). Supõe potência máxima o tempo todo: é o teto.
 - O resultado é arredondado para três algarismos. A conta aberta mostra o valor sem arredondar.
-- Na potência e nas casas da cidade, `1.000` e `1,000` são mil, em qualquer idioma, e a tela mostra a potência que entendeu.
+- Potência como `1,500` pode ser 1.500 ou 1,5: a tela pergunta qual é antes de mostrar o resultado. Nas casas da cidade, só vale número inteiro.
 - No consumo da conta de luz, ponto e vírgula seguem o idioma: em português, `1.200` é mil e duzentos e `200,000` é duzentos; em inglês, o contrário; em espanhol, os dois valem como milhar.
 - Consumo abaixo de 10 ou acima de 5.000 kWh mostra um aviso para conferir o número.
 - 100 MW ÷ 100 mil casas = 730 kWh por casa. É a conta de volta sobre a comparação da agência, supondo potência máxima.
@@ -86,7 +86,7 @@ Pré-requisitos: um navegador. Para os testes, Node 20 ou mais novo. Nenhuma dep
 | `calculadora/conta.js` | a conta e os degraus da notícia (navegador e Node) |
 | `calculadora/textos.js` | textos nos três idiomas, gerado |
 | `ferramentas/` | textos por idioma e o script que os junta |
-| `tests/conta.test.js` | 14 testes: leitura de números, conta, cidade, arredondamento, degraus e idiomas |
+| `tests/conta.test.js` | 15 testes: leitura de números, conta, cidade, arredondamento, degraus e idiomas |
 | `PLAYBOOK.md` | construir do zero |
 | `guia/` | o guia (GitHub Pages) em PT, `en/` e `es/` |
 

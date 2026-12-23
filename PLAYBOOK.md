@@ -21,6 +21,7 @@ quantas-casas-gasta-a-ia/
 | Função | O que faz |
 |---|---|
 | `lerNumero(texto, idioma)` | lê `1,5`, `1.200` e `1,200.5` conforme o idioma (sem idioma, três dígitos após o separador são milhar); devolve NaN se não for número |
+| `leituras(texto)` | `1,500` → as duas leituras (1.500 e 1,5), para a pessoa escolher |
 | `lerInteiro(texto)` | casas da cidade: só aceita inteiro |
 | `casas(potencia, unidade, kwhMes)` | MW × 1.000 × 730 ÷ consumo; `null` com valor inválido |
 | `vezesCidade(casas, casasCidade)` | quantas vezes o total de casas da cidade |
@@ -40,13 +41,13 @@ Decisões que importam:
 ## 3. Pedido para construir com a IA
 
 ```text
-Crie uma calculadora de navegador sem dependências em calculadora/index.html, com a lógica separada em calculadora/conta.js (funciona no navegador e no Node). Três abas: (1) recebe a potência de um data center em MW ou GW e o consumo mensal da casa em kWh, e mostra "até N casas como a sua" com a conta aberta: MW × 1.000 × 730 ÷ kWh; (2) oito perguntas para marcar, que viram uma mensagem para copiar; (3) três perguntas (já funciona? tem contrato com data? o governo autorizou?) que devolvem o degrau mais alto com "sim". Escreva os testes primeiro: 100 MW com 200 kWh dá 365.000 casas; 1 GW é igual a 1.000 MW; no consumo em português, "200,000" é duzentos; na potência, "1,000" é mil; zero, negativo e texto não geram resultado.
+Crie uma calculadora de navegador sem dependências em calculadora/index.html, com a lógica separada em calculadora/conta.js (funciona no navegador e no Node). Três abas: (1) recebe a potência de um data center em MW ou GW e o consumo mensal da casa em kWh, e mostra "até N casas como a sua" com a conta aberta: MW × 1.000 × 730 ÷ kWh; (2) oito perguntas para marcar, que viram uma mensagem para copiar; (3) três perguntas (já funciona? tem contrato com data? o governo autorizou?) que devolvem o degrau mais alto com "sim". Escreva os testes primeiro: 100 MW com 200 kWh dá 365.000 casas; 1 GW é igual a 1.000 MW; no consumo em português, "200,000" é duzentos; na potência, "1,500" tem duas leituras e a tela pergunta qual é; zero, negativo e texto não geram resultado.
 ```
 
 ## 4. Testar
 
 ```bash
-node --test tests/*.test.js     # esperado: pass 14, fail 0
+node --test tests/*.test.js     # esperado: pass 15, fail 0
 python3 -m http.server 8000     # abra http://localhost:8000/calculadora/
 ```
 

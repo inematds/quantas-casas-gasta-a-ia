@@ -22,6 +22,11 @@ test('potência e casas da cidade: três dígitos após ponto ou vírgula são m
   assert.equal(C.lerInteiro('50.000'), 50000);
   assert.ok(Number.isNaN(C.lerInteiro('50,5')));
 });
+test('potência de leitura dupla: devolve as duas, em vez de adivinhar', () => {
+  assert.deepEqual(C.leituras('1,500'), [1500, 1.5]);
+  assert.deepEqual(C.leituras('1.000'), [1000, 1]);
+  for (const t of ['100', '1,5', '1500', '1.200,5', '1.000.000', '0,125', '']) assert.equal(C.leituras(t), null, t);
+});
 test('avisa quando o consumo é fora do comum para uma casa', () => {
   assert.deepEqual([1.2, 200, 1200, 200000].map(C.foraDoComum), [true, false, false, true]);
 });

@@ -54,8 +54,8 @@ No necesitas instalar nada para usar la calculadora. Para ejecutarla o modificar
 ```bash
 git clone https://github.com/inematds/quantas-casas-gasta-a-ia.git
 cd quantas-casas-gasta-a-ia
-python3 -m http.server 8000      # abre http://localhost:8000/calculadora/
-node --test tests/*.test.js      # 14 pruebas, menos de 1 segundo
+python3 -m http.server 8000      # abre http://localhost:8000/calculadora/?lang=es
+node --test tests/*.test.js      # 15 pruebas, menos de 1 segundo
 ```
 
 Necesitas un navegador. Para las pruebas, necesitas Node 20 o una versión más reciente. Sin dependencias, sin IA y sin API.
@@ -66,7 +66,7 @@ Necesitas un navegador. Para las pruebas, necesitas Node 20 o una versión más 
 
 - 730 es el promedio de horas al mes (8.760 ÷ 12). El cálculo supone que todo funciona a plena potencia todo el tiempo y da el máximo.
 - El resultado se redondea a tres cifras. El cálculo detallado muestra el valor sin redondear.
-- En la potencia y en las casas de la ciudad, `1.000` y `1,000` son mil en cualquier idioma, y la pantalla muestra la potencia que entendió.
+- Una potencia como `1,500` puede ser 1.500 o 1,5: la pantalla pregunta cuál es antes de mostrar el resultado. En las casas de la ciudad, solo valen números enteros.
 - En el consumo de la factura, el punto y la coma se interpretan según el idioma. En portugués, `1.200` es mil doscientos y `200,000` es doscientos. En inglés es al revés. En español, ambos separadores se interpretan como separadores de miles.
 - Si ingresas un consumo menor de 10 o mayor de 5.000 kWh, aparece un aviso para que revises la cifra.
 - 100 MW ÷ 100 mil casas = 730 kWh por casa. Es el cálculo inverso de la comparación de la agencia, suponiendo que todo funciona a plena potencia.
@@ -86,7 +86,7 @@ Necesitas un navegador. Para las pruebas, necesitas Node 20 o una versión más 
 | `calculadora/conta.js` | el cálculo y la clasificación de las afirmaciones de la noticia (navegador y Node) |
 | `calculadora/textos.js` | archivo generado con los textos en los tres idiomas |
 | `ferramentas/` | textos por idioma y el script que los reúne |
-| `tests/conta.test.js` | 14 pruebas de lectura de números, cálculo, ciudad, redondeo, clasificación e idiomas |
+| `tests/conta.test.js` | 15 pruebas de lectura de números, cálculo, ciudad, redondeo, clasificación e idiomas |
 | `PLAYBOOK.md` | construir desde cero (en portugués) |
 | `guia/` | la guía (GitHub Pages) en PT, `en/` y `es/` |
 
