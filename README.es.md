@@ -39,7 +39,7 @@ Voy a pegar una noticia sobre un centro de datos de inteligencia artificial. Usa
 |---|---|
 | Centro de datos de IA de 100 MW = 100 mil casas; el más grande en construcción = 20 veces más | [Agencia Internacional de Energía, Energy and AI, 2025](https://www.iea.org/reports/energy-and-ai/executive-summary) |
 | Hasta siete años de espera para conectar un centro de datos grande a la red eléctrica en el norte de Virginia | [Data Center Knowledge, agosto de 2024](https://datacenterknowledge.com/energy-power-supply/data-centers-face-seven-year-wait-for-power-hookups-in-virginia) |
-| Línea de producción de celdas solares por más de 60 millones de euros; Singulus vendió 48,3 millones en 2025 | [Interesting Engineering, noviembre de 2026](https://interestingengineering.com/energy/spacex-singulus-hjt-solar-cell-production-line) |
+| Línea de producción de celdas solares por más de 60 millones de euros | [Interesting Engineering, noviembre de 2026](https://interestingengineering.com/energy/spacex-singulus-hjt-solar-cell-production-line) |
 | Hasta 1 millón de satélites autorizados | [Via Satellite, 25/11/2026](https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/) |
 | 100 GW en el espacio = 800 GW en la Tierra | cálculo de [Elon Musk, 11/11/2026](https://teslanorth.com/2026/11/11/musk-space-solar-100gw-800gw-earth/), aún sin comprobar |
 
