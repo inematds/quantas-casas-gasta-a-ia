@@ -24,7 +24,7 @@
  "passo1": "Running at {mw} MW for a whole month (730 hours) uses {kwh} kWh.",
  "passo2": "Divide that by the {casa} kWh your home uses and you get {n} homes.",
  "teto": "This is the upper limit. It assumes the data center runs at full power day and night. When it runs below that, it uses less.",
- "arred": "The result is rounded to two significant digits. More digits would make it look more precise than the number in the news story.",
+ "arred": "The result is rounded to three significant digits. Any more would suggest more precision than the figure in the news report supports.",
  "copiar": "Copy the result",
  "copiado": "Copied.",
  "copieMao": "Select the text above and copy it.",
@@ -48,7 +48,7 @@
  ],
  "pAbre": "Hello. I read about the data center project{local} and would like to ask a few questions:",
  "pLocal": " in {local}",
- "pFecha": "Could you reply in writing or tell me where I can find this information? Thank you.",
+ "pFecha": "Could you reply in writing or tell me where I can find this information? Thank you for your time.",
  "pNenhuma": "Choose at least one question.",
  "pCopiar": "Copy the message",
  "nIntro": "Think about the news story you read and answer three questions.",
@@ -75,6 +75,10 @@
   "anunciado": [
    "Just an announcement for now",
    "You found no sign that it's running, under contract, or approved. Treat the number as the announcer's estimate."
+  ],
+  "semresposta": [
+   "It’s too soon to tell",
+   "Some questions remain unanswered. For now, treat the figure as an estimate from whoever announced it."
   ]
  },
  "nNaosei": "You chose \"I don't know.\" Look up that information before sharing the story.",
@@ -97,5 +101,16 @@
   ]
  ],
  "rodape": "The calculator runs in your browser. Nothing you type is sent anywhere.",
- "gratis": "Free online at inema.club."
+ "gratis": "Free online at inema.club.",
+ "incomum": "I read that as {n} kWh per month, an unusual figure for a household. Check where you put the period and comma.",
+ "nMin": {
+  "contratado": [
+   "At least it’s been ordered",
+   "There’s a dated contract. You don’t yet know whether it’s up and running."
+  ],
+  "autorizado": [
+   "At least it’s been approved",
+   "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
+  ]
+ }
 }

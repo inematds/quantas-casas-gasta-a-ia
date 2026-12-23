@@ -6,16 +6,22 @@
   'use strict';
   const HORAS_MES = 730; // 8.760 horas do ano ÷ 12
 
-  /* "1,5" "1.5" "1.200" "1,200.5" -> número. Grupos de 3 dígitos valem como milhar, com ponto ou vírgula
-     ("1.200" e "1,200" são mil e duzentos), porque a notícia pode vir de qualquer país. Inválido -> NaN. */
-  function lerNumero(texto) {
+  /* "1,5" "1.200" "1,200.5" -> número. Um separador sozinho seguido de 3 dígitos segue o idioma:
+     pt: "200,000" = 200 e "1.200" = 1200; en: ao contrário; es: milhar nos dois, porque cada país usa um.
+     Inválido -> NaN. */
+  function lerNumero(texto, idioma) {
     const s = String(texto == null ? '' : texto).trim().replace(/[\s\u00a0\u202f]/g, '');
+    const decimal = { pt: ',', en: '.' }[idioma];
+    if (decimal && new RegExp('^\\d+\\' + decimal + '\\d+$').test(s)) return Number(s.replace(decimal, '.'));
     for (const [mil, dec] of [['.', ','], [',', '.']]) {
       const g = new RegExp('^[1-9]\\d{0,2}(\\' + mil + '\\d{3})+(\\' + dec + '\\d+)?$');
       if (g.test(s)) return Number(s.split(mil).join('').replace(dec, '.'));
     }
     return /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(',', '.')) : NaN;
   }
+
+  /* Consumo mensal que pede uma segunda olhada (ponto ou vírgula trocados). Só avisa, não impede. */
+  function foraDoComum(kwhMes) { return kwhMes < 10 || kwhMes > 5000; }
 
   const FATOR = { MW: 1, GW: 1000 };
 
@@ -37,11 +43,11 @@
     return mw > 0 && nCasas > 0 ? (mw * 1000 * HORAS_MES) / nCasas : null;
   }
 
-  /* Dois algarismos com sentido: 365.000 -> 370.000. O resto seria precisão falsa. */
+  /* Três algarismos com sentido: 364.999 -> 365.000. O resto seria precisão falsa. */
   function arredonda(n) {
     if (!(n > 0)) return 0;
-    if (n < 10) return Math.round(n * 10) / 10;
-    const p = Math.pow(10, Math.floor(Math.log10(n)) - 1);
+    if (n < 100) return Math.round(n * 10) / 10;
+    const p = Math.pow(10, Math.floor(Math.log10(n)) - 2);
     return Math.round(n / p) * p;
   }
 
@@ -50,8 +56,15 @@
     if (r.funciona === 'sim') return 'funcionando';
     if (r.contrato === 'sim') return 'contratado';
     if (r.licenca === 'sim') return 'autorizado';
-    return 'anunciado';
+    return [r.funciona, r.contrato, r.licenca].includes('naosei') ? 'semresposta' : 'anunciado';
   }
 
-  return { HORAS_MES, lerNumero, casas, vezesCidade, casaDaManchete, arredonda, degrau };
+  /* Há "não sei" num degrau acima do que foi confirmado? Então o resultado é só o mínimo. */
+  function soMinimo(r) {
+    const d = degrau(r);
+    return (d === 'contratado' && r.funciona === 'naosei') ||
+      (d === 'autorizado' && (r.funciona === 'naosei' || r.contrato === 'naosei'));
+  }
+
+  return { HORAS_MES, lerNumero, casas, vezesCidade, casaDaManchete, arredonda, degrau, soMinimo, foraDoComum };
 });

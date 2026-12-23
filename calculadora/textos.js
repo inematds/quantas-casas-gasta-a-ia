@@ -26,7 +26,7 @@
   "passo1": "{mw} MW ligados o mês inteiro (730 horas) gastam {kwh} kWh.",
   "passo2": "Dividido pelos {casa} kWh da sua casa, dá {n} casas.",
   "teto": "É o teto: supõe o data center ligado na potência inteira, dia e noite. Quando trabalha abaixo disso, ele gasta menos.",
-  "arred": "O resultado é arredondado para dois algarismos. Mais casas decimais dariam uma precisão que o número da notícia não tem.",
+  "arred": "O resultado é arredondado para três algarismos. Mais do que isso daria uma precisão que o número da notícia não tem.",
   "copiar": "Copiar o resultado",
   "copiado": "Copiado.",
   "copieMao": "Selecione o texto acima e copie.",
@@ -50,7 +50,7 @@
   ],
   "pAbre": "Olá. Li sobre o projeto de data center{local} e gostaria de saber:",
   "pLocal": " em {local}",
-  "pFecha": "Podem me responder por escrito ou dizer onde encontro essas informações? Obrigado.",
+  "pFecha": "Podem me responder por escrito ou dizer onde encontro essas informações? Agradeço a atenção.",
   "pNenhuma": "Marque pelo menos uma pergunta.",
   "pCopiar": "Copiar a mensagem",
   "nIntro": "Pense na notícia que você leu e responda três perguntas.",
@@ -77,6 +77,10 @@
    "anunciado": [
     "Por enquanto, é anúncio",
     "Você não achou nada funcionando, assinado ou autorizado. Trate o número como a conta de quem anunciou."
+   ],
+   "semresposta": [
+    "Ainda não dá para dizer",
+    "Faltam respostas. Enquanto isso, trate o número como a conta de quem anunciou."
    ]
   },
   "nNaosei": "Você marcou \"Não sei\". Procure essa informação antes de passar a notícia adiante.",
@@ -99,7 +103,18 @@
    ]
   ],
   "rodape": "A conta roda no seu navegador. Nada do que você digita é enviado.",
-  "gratis": "Grátis no inema.club, direto na internet."
+  "gratis": "Grátis no inema.club, direto na internet.",
+  "incomum": "Entendi {n} kWh por mês, um número fora do comum para uma casa. Confira o ponto e a vírgula.",
+  "nMin": {
+   "contratado": [
+    "Encomendado, pelo menos",
+    "Há contrato com data. Se já funciona, você ainda não sabe."
+   ],
+   "autorizado": [
+    "Autorizado, pelo menos",
+    "O governo deixou fazer. Se existe contrato ou algo funcionando, você ainda não sabe."
+   ]
+  }
  },
  "en": {
   "titulo": "AI power, counted in homes",
@@ -127,7 +142,7 @@
   "passo1": "Running at {mw} MW for a whole month (730 hours) uses {kwh} kWh.",
   "passo2": "Divide that by the {casa} kWh your home uses and you get {n} homes.",
   "teto": "This is the upper limit. It assumes the data center runs at full power day and night. When it runs below that, it uses less.",
-  "arred": "The result is rounded to two significant digits. More digits would make it look more precise than the number in the news story.",
+  "arred": "The result is rounded to three significant digits. Any more would suggest more precision than the figure in the news report supports.",
   "copiar": "Copy the result",
   "copiado": "Copied.",
   "copieMao": "Select the text above and copy it.",
@@ -151,7 +166,7 @@
   ],
   "pAbre": "Hello. I read about the data center project{local} and would like to ask a few questions:",
   "pLocal": " in {local}",
-  "pFecha": "Could you reply in writing or tell me where I can find this information? Thank you.",
+  "pFecha": "Could you reply in writing or tell me where I can find this information? Thank you for your time.",
   "pNenhuma": "Choose at least one question.",
   "pCopiar": "Copy the message",
   "nIntro": "Think about the news story you read and answer three questions.",
@@ -178,6 +193,10 @@
    "anunciado": [
     "Just an announcement for now",
     "You found no sign that it's running, under contract, or approved. Treat the number as the announcer's estimate."
+   ],
+   "semresposta": [
+    "It’s too soon to tell",
+    "Some questions remain unanswered. For now, treat the figure as an estimate from whoever announced it."
    ]
   },
   "nNaosei": "You chose \"I don't know.\" Look up that information before sharing the story.",
@@ -200,7 +219,18 @@
    ]
   ],
   "rodape": "The calculator runs in your browser. Nothing you type is sent anywhere.",
-  "gratis": "Free online at inema.club."
+  "gratis": "Free online at inema.club.",
+  "incomum": "I read that as {n} kWh per month, an unusual figure for a household. Check where you put the period and comma.",
+  "nMin": {
+   "contratado": [
+    "At least it’s been ordered",
+    "There’s a dated contract. You don’t yet know whether it’s up and running."
+   ],
+   "autorizado": [
+    "At least it’s been approved",
+    "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
+   ]
+  }
  },
  "es": {
   "titulo": "¿Cuántas casas gasta la IA?",
@@ -228,7 +258,7 @@
   "passo1": "A una potencia de {mw} MW durante todo el mes (730 horas), se consumen {kwh} kWh.",
   "passo2": "Si divides ese consumo entre los {casa} kWh de tu casa, te da {n} casas.",
   "teto": "Ese es el máximo. El cálculo supone que el centro de datos funciona a toda potencia día y noche. Cuando trabaja por debajo de eso, consume menos.",
-  "arred": "El resultado se redondea a dos cifras significativas. Mostrar más decimales daría una precisión que el número de la noticia no tiene.",
+  "arred": "El resultado se redondea a tres cifras significativas. Usar más cifras daría una impresión de precisión que el dato de la noticia no permite.",
   "copiar": "Copiar el resultado",
   "copiado": "Copiado.",
   "copieMao": "Selecciona el texto de arriba y cópialo.",
@@ -252,7 +282,7 @@
   ],
   "pAbre": "Hola. Leí sobre el proyecto de centro de datos{local} y quisiera saber lo siguiente:",
   "pLocal": " en {local}",
-  "pFecha": "¿Pueden responderme por escrito o decirme dónde encuentro esta información? Gracias.",
+  "pFecha": "¿Puedes responderme por escrito o decirme dónde puedo encontrar esta información? Gracias por tu atención.",
   "pNenhuma": "Marca al menos una pregunta.",
   "pCopiar": "Copiar el mensaje",
   "nIntro": "Piensa en la noticia que leíste y responde tres preguntas.",
@@ -279,6 +309,10 @@
    "anunciado": [
     "Por ahora, es un anuncio",
     "No encontraste nada que ya funcione, esté firmado o tenga autorización. Toma la cifra como un cálculo de quien hizo el anuncio."
+   ],
+   "semresposta": [
+    "Todavía no se puede decir",
+    "Faltan respuestas. Mientras tanto, toma la cifra como una estimación de quien la anunció."
    ]
   },
   "nNaosei": "Marcaste \"No sé\". Busca esa información antes de compartir la noticia.",
@@ -301,6 +335,17 @@
    ]
   ],
   "rodape": "El cálculo se hace en tu navegador. Nada de lo que escribes se envía.",
-  "gratis": "Gratis en inema.club, directo en internet."
+  "gratis": "Gratis en inema.club, directo en internet.",
+  "incomum": "Interpreté la cifra como {n} kWh al mes, un valor poco común para una vivienda. Revisa dónde pusiste el punto y la coma.",
+  "nMin": {
+   "contratado": [
+    "Al menos ya hay un encargo",
+    "Hay un contrato con fecha. Todavía no sabes si ya está funcionando."
+   ],
+   "autorizado": [
+    "Al menos ya tiene autorización",
+    "El gobierno dio permiso para hacerlo. Todavía no sabes si hay un contrato o si ya hay algo funcionando."
+   ]
+  }
  }
 });

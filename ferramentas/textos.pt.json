@@ -24,7 +24,7 @@
  "passo1": "{mw} MW ligados o mês inteiro (730 horas) gastam {kwh} kWh.",
  "passo2": "Dividido pelos {casa} kWh da sua casa, dá {n} casas.",
  "teto": "É o teto: supõe o data center ligado na potência inteira, dia e noite. Quando trabalha abaixo disso, ele gasta menos.",
- "arred": "O resultado é arredondado para dois algarismos. Mais casas decimais dariam uma precisão que o número da notícia não tem.",
+ "arred": "O resultado é arredondado para três algarismos. Mais do que isso daria uma precisão que o número da notícia não tem.",
  "copiar": "Copiar o resultado",
  "copiado": "Copiado.",
  "copieMao": "Selecione o texto acima e copie.",
@@ -48,7 +48,7 @@
  ],
  "pAbre": "Olá. Li sobre o projeto de data center{local} e gostaria de saber:",
  "pLocal": " em {local}",
- "pFecha": "Podem me responder por escrito ou dizer onde encontro essas informações? Obrigado.",
+ "pFecha": "Podem me responder por escrito ou dizer onde encontro essas informações? Agradeço a atenção.",
  "pNenhuma": "Marque pelo menos uma pergunta.",
  "pCopiar": "Copiar a mensagem",
  "nIntro": "Pense na notícia que você leu e responda três perguntas.",
@@ -75,6 +75,10 @@
   "anunciado": [
    "Por enquanto, é anúncio",
    "Você não achou nada funcionando, assinado ou autorizado. Trate o número como a conta de quem anunciou."
+  ],
+  "semresposta": [
+   "Ainda não dá para dizer",
+   "Faltam respostas. Enquanto isso, trate o número como a conta de quem anunciou."
   ]
  },
  "nNaosei": "Você marcou \"Não sei\". Procure essa informação antes de passar a notícia adiante.",
@@ -97,5 +101,16 @@
   ]
  ],
  "rodape": "A conta roda no seu navegador. Nada do que você digita é enviado.",
- "gratis": "Grátis no inema.club, direto na internet."
+ "gratis": "Grátis no inema.club, direto na internet.",
+ "incomum": "Entendi {n} kWh por mês, um número fora do comum para uma casa. Confira o ponto e a vírgula.",
+ "nMin": {
+  "contratado": [
+   "Encomendado, pelo menos",
+   "Há contrato com data. Se já funciona, você ainda não sabe."
+  ],
+  "autorizado": [
+   "Autorizado, pelo menos",
+   "O governo deixou fazer. Se existe contrato ou algo funcionando, você ainda não sabe."
+  ]
+ }
 }

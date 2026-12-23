@@ -40,7 +40,7 @@ code{font:700 1.05rem "JetBrains Mono",monospace;overflow-wrap:anywhere}
 .campo{margin:0 0 18px}.campo label{font:600 1rem Sora,sans-serif;display:block;margin-bottom:6px}
 .campo input,.campo select{min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);font:500 1.1rem Inter,sans-serif;padding:8px 12px;width:100%}
 .campo .par{display:grid;grid-template-columns:1fr 104px;gap:10px}.campo small{display:block;margin-top:6px;color:var(--mut);font-size:.9rem}
-.erro{color:var(--bad);font-weight:600;margin:6px 0 0}.grande{font:800 clamp(1.6rem,7vw,2.5rem)/1.15 Sora,sans-serif;color:var(--amb);margin:0 0 10px;overflow-wrap:anywhere}
+.aviso{color:var(--amb);font-weight:600;margin:6px 0 0}.erro{color:var(--bad);font-weight:600;margin:6px 0 0}.grande{font:800 clamp(1.6rem,7vw,2.5rem)/1.15 Sora,sans-serif;color:var(--amb);margin:0 0 10px;overflow-wrap:anywhere}
 .check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--fill)}
 fieldset{border:0;padding:0;margin:0 0 20px}legend{font:600 1rem Sora,sans-serif;padding:0;margin-bottom:8px}
 .msg{white-space:pre-wrap}.caso{border-top:1px solid var(--line);padding:13px 0}.caso b{display:block}.caso em{font-style:normal;font-weight:600;color:var(--amb)}
@@ -61,7 +61,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 <section id="casas">
 <div class="cx">
 <div class="campo"><label for="pot" data-t="c1"></label><div class="par"><input id="pot" inputmode="decimal" autocomplete="off" value="100" aria-describedby="d1 e1"><select id="uni"><option>MW</option><option>GW</option></select></div><small id="d1" data-t="c1dica"></small><p class="erro" id="e1" hidden data-t="erro1"></p></div>
-<div class="campo"><label for="kwh" data-t="c2"></label><input id="kwh" inputmode="decimal" autocomplete="off" value="200" aria-describedby="d2 e2"><small id="d2" data-t="c2dica"></small><p class="erro" id="e2" hidden data-t="erro2"></p></div>
+<div class="campo"><label for="kwh" data-t="c2"></label><input id="kwh" inputmode="decimal" autocomplete="off" value="200" aria-describedby="d2 e2"><small id="d2" data-t="c2dica"></small><p class="erro" id="e2" hidden data-t="erro2"></p><p id="a2" class="aviso" role="alert" hidden></p></div>
 <div class="campo"><label for="cid" data-t="c3"></label><input id="cid" inputmode="numeric" autocomplete="off" aria-describedby="d3 e3"><small id="d3" data-t="c3dica"></small><p class="erro" id="e3" hidden data-t="erro3"></p></div>
 </div>
 <div class="cx" id="res"><div aria-live="polite"><p class="grande" id="rN"></p><p id="rC"></p></div>
@@ -112,9 +112,10 @@ $$('[data-ver]').forEach(function(b){b.onclick=function(){mostra(b.dataset.ver)}
 function limpaAviso(){$$('[role=status]').forEach(function(s){s.textContent=''})}
 
 function conta(){limpaAviso();
- var pot=CONTA.lerNumero($('#pot').value),kwh=CONTA.lerNumero($('#kwh').value),ct=$('#cid').value.trim(),cid=ct?CONTA.lerNumero(ct):0,uni=$('#uni').value;
+ var pot=CONTA.lerNumero($('#pot').value,L),kwh=CONTA.lerNumero($('#kwh').value,L),ct=$('#cid').value.trim(),cid=ct?CONTA.lerNumero(ct,L):0,uni=$('#uni').value;
  var e1=!(pot>0),e2=!(kwh>0),e3=!!ct&&!(cid>0);
  [[e1,'#e1','#pot'],[e2,'#e2','#kwh'],[e3,'#e3','#cid']].forEach(function(x){$(x[1]).hidden=!x[0];$(x[2]).setAttribute('aria-invalid',x[0])});
+ var fora=!e2&&CONTA.foraDoComum(kwh);$('#a2').hidden=!fora;$('#a2').textContent=fora?poe(T.incomum,{n:num(kwh)}):'';
  var r=e1||e2?null:CONTA.casas(pot,uni,kwh);$('#res').hidden=!r;if(!r)return;
  var n=num(CONTA.arredonda(r.casas)),pouca=r.casas<2;
  $('#rN').textContent=pouca?T.umaCasa:poe(T.ate,{n:n});
@@ -136,7 +137,7 @@ $('#local').addEventListener('input',carta);
 CHAVES.forEach(function(k,i){var f=el('fieldset');f.append(el('legend',T['n'+(i+1)]));var d=el('div',null,'linha');d.style.margin='0';
  ['sim','nao','naosei'].forEach(function(r){var b=el('button',T[r],'op');b.type='button';b.setAttribute('aria-pressed',false);b.onclick=function(){resp[k]=r;[].forEach.call(d.children,function(x){x.setAttribute('aria-pressed',x===b)});noticia()};d.append(b)});
  f.append(d);$('#nPerg').append(f)});
-function noticia(){var ok=CHAVES.every(function(k){return resp[k]}),r=ok?T.nRes[CONTA.degrau(resp)]:['',T.nFalta];
+function noticia(){var ok=CHAVES.every(function(k){return resp[k]}),g=CONTA.degrau(resp),r=ok?(CONTA.soMinimo(resp)?T.nMin:T.nRes)[g]:['',T.nFalta];
  $('#nT').textContent=r[0];$('#nD').textContent=r[1];$('#nS').textContent=ok&&CHAVES.some(function(k){return resp[k]==='naosei'})?T.nNaosei:''}
 T.nLinhas.forEach(function(x){var d=el('div',null,'caso');d.append(el('b',x[0]),el('em',x[1]),el('div',x[2]));$('#nLin').append(d)});
 
