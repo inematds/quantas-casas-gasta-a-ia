@@ -60,7 +60,7 @@ details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
 
 <section id="casas">
 <div class="cx">
-<div class="campo"><label for="pot" data-t="c1"></label><div class="par"><input id="pot" inputmode="decimal" autocomplete="off" value="100" aria-describedby="d1 e1"><select id="uni"><option>MW</option><option>GW</option></select></div><small id="d1" data-t="c1dica"></small><p class="erro" id="e1" hidden data-t="erro1"></p></div>
+<div class="campo"><label for="pot" data-t="c1"></label><div class="par"><input id="pot" inputmode="decimal" autocomplete="off" value="100" aria-describedby="d1 e1"><select id="uni"><option>MW</option><option>GW</option></select></div><small id="d1" data-t="c1dica"></small><p class="erro" id="e1" hidden data-t="erro1"></p><p id="a1" class="aviso" aria-live="polite" hidden></p></div>
 <div class="campo"><label for="kwh" data-t="c2"></label><input id="kwh" inputmode="decimal" autocomplete="off" value="200" aria-describedby="d2 e2"><small id="d2" data-t="c2dica"></small><p class="erro" id="e2" hidden data-t="erro2"></p><p id="a2" class="aviso" role="alert" hidden></p></div>
 <div class="campo"><label for="cid" data-t="c3"></label><input id="cid" inputmode="numeric" autocomplete="off" aria-describedby="d3 e3"><small id="d3" data-t="c3dica"></small><p class="erro" id="e3" hidden data-t="erro3"></p></div>
 </div>
@@ -112,9 +112,10 @@ $$('[data-ver]').forEach(function(b){b.onclick=function(){mostra(b.dataset.ver)}
 function limpaAviso(){$$('[role=status]').forEach(function(s){s.textContent=''})}
 
 function conta(){limpaAviso();
- var pot=CONTA.lerNumero($('#pot').value,L),kwh=CONTA.lerNumero($('#kwh').value,L),ct=$('#cid').value.trim(),cid=ct?CONTA.lerNumero(ct,L):0,uni=$('#uni').value;
+ var pot=CONTA.lerNumero($('#pot').value),kwh=CONTA.lerNumero($('#kwh').value,L),ct=$('#cid').value.trim(),cid=ct?CONTA.lerInteiro(ct):0,uni=$('#uni').value;
  var e1=!(pot>0),e2=!(kwh>0),e3=!!ct&&!(cid>0);
  [[e1,'#e1','#pot'],[e2,'#e2','#kwh'],[e3,'#e3','#cid']].forEach(function(x){$(x[1]).hidden=!x[0];$(x[2]).setAttribute('aria-invalid',x[0])});
+ var sep=!e1&&/[.,]/.test($('#pot').value);$('#a1').hidden=!sep;$('#a1').textContent=sep?poe(T.entendi,{n:num(pot),uni:uni}):'';
  var fora=!e2&&CONTA.foraDoComum(kwh);$('#a2').hidden=!fora;$('#a2').textContent=fora?poe(T.incomum,{n:num(kwh)}):'';
  var r=e1||e2?null:CONTA.casas(pot,uni,kwh);$('#res').hidden=!r;if(!r)return;
  var n=num(CONTA.arredonda(r.casas)),pouca=r.casas<2;

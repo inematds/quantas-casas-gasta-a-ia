@@ -15,7 +15,7 @@
  "c3dica": "Si sabes cuántas casas hay en tu ciudad, el cálculo te muestra a cuántas ciudades como la tuya equivale ese consumo.",
  "erro1": "Escribe solo el número del tamaño. Debe ser mayor que cero. Ejemplo: 100.",
  "erro2": "Escribe solo el consumo en kWh. Debe ser mayor que cero. Ejemplo: 200.",
- "erro3": "El número de casas de la ciudad debe ser mayor que cero. También puedes dejarlo en blanco.",
+ "erro3": "El número de casas de tu ciudad debe ser entero y mayor que cero. Puedes dejarlo en blanco.",
  "ate": "Hasta {n} casas como la tuya",
  "umaCasa": "Menos de dos casas como la tuya. Revisa si la noticia realmente hablaba de MW o GW.",
  "cidadeVezes": "Equivale a unas {n} veces el número de casas de tu ciudad.",
@@ -112,5 +112,6 @@
    "Al menos ya tiene autorización",
    "El gobierno dio permiso para hacerlo. Todavía no sabes si hay un contrato o si ya hay algo funcionando."
   ]
- }
+ },
+ "entendi": "Interpreté {n} {uni}."
 }

@@ -14,6 +14,14 @@ test('lê número com ponto, vírgula e milhar, conforme o idioma', () => {
   assert.equal(C.lerNumero('1.200', 'es'), 1200);
   assert.equal(C.lerNumero('1,200', 'es'), 1200);
 });
+test('potência e casas da cidade: três dígitos após ponto ou vírgula são milhar', () => {
+  assert.equal(C.lerNumero('1,000'), 1000);
+  assert.equal(C.lerNumero('1.000'), 1000);
+  assert.equal(C.lerNumero('1,2'), 1.2);
+  assert.equal(C.lerInteiro('50,000'), 50000);
+  assert.equal(C.lerInteiro('50.000'), 50000);
+  assert.ok(Number.isNaN(C.lerInteiro('50,5')));
+});
 test('avisa quando o consumo é fora do comum para uma casa', () => {
   assert.deepEqual([1.2, 200, 1200, 200000].map(C.foraDoComum), [true, false, false, true]);
 });

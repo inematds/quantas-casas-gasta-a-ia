@@ -15,7 +15,7 @@
  "c3dica": "Se você souber quantas casas a cidade tem, a conta mostra quantas cidades cabem.",
  "erro1": "Digite só o número do tamanho, maior que zero. Exemplo: 100.",
  "erro2": "Digite só o consumo em kWh, maior que zero. Exemplo: 200.",
- "erro3": "O número de casas da cidade precisa ser maior que zero. Pode deixar em branco.",
+ "erro3": "O número de casas da cidade precisa ser inteiro e maior que zero. Pode deixar em branco.",
  "ate": "Até {n} casas como a sua",
  "umaCasa": "Menos de duas casas como a sua. Confira se a notícia falava mesmo em MW ou GW.",
  "cidadeVezes": "Dá cerca de {n} vezes as casas da sua cidade.",
@@ -112,5 +112,6 @@
    "Autorizado, pelo menos",
    "O governo deixou fazer. Se existe contrato ou algo funcionando, você ainda não sabe."
   ]
- }
+ },
+ "entendi": "Entendi {n} {uni}."
 }

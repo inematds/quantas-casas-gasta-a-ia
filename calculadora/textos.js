@@ -17,7 +17,7 @@
   "c3dica": "Se você souber quantas casas a cidade tem, a conta mostra quantas cidades cabem.",
   "erro1": "Digite só o número do tamanho, maior que zero. Exemplo: 100.",
   "erro2": "Digite só o consumo em kWh, maior que zero. Exemplo: 200.",
-  "erro3": "O número de casas da cidade precisa ser maior que zero. Pode deixar em branco.",
+  "erro3": "O número de casas da cidade precisa ser inteiro e maior que zero. Pode deixar em branco.",
   "ate": "Até {n} casas como a sua",
   "umaCasa": "Menos de duas casas como a sua. Confira se a notícia falava mesmo em MW ou GW.",
   "cidadeVezes": "Dá cerca de {n} vezes as casas da sua cidade.",
@@ -114,7 +114,8 @@
     "Autorizado, pelo menos",
     "O governo deixou fazer. Se existe contrato ou algo funcionando, você ainda não sabe."
    ]
-  }
+  },
+  "entendi": "Entendi {n} {uni}."
  },
  "en": {
   "titulo": "AI power, counted in homes",
@@ -133,7 +134,7 @@
   "c3dica": "If you know how many homes your city has, you can see how many cities like yours would use that much energy.",
   "erro1": "Enter just the number for the size. It must be greater than zero. For example, 100.",
   "erro2": "Enter just the energy use in kWh. It must be greater than zero. For example, 200.",
-  "erro3": "Enter a number greater than zero for the homes in your city, or leave it blank.",
+  "erro3": "The number of homes in your city must be a whole number greater than zero. You can leave it blank.",
   "ate": "Up to {n} homes like yours",
   "umaCasa": "Fewer than two homes like yours. Check whether the news story used MW or GW.",
   "cidadeVezes": "That's about {n} times the number of homes in your city.",
@@ -230,7 +231,8 @@
     "At least it’s been approved",
     "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
    ]
-  }
+  },
+  "entendi": "I read that as {n} {uni}."
  },
  "es": {
   "titulo": "¿Cuántas casas gasta la IA?",
@@ -249,7 +251,7 @@
   "c3dica": "Si sabes cuántas casas hay en tu ciudad, el cálculo te muestra a cuántas ciudades como la tuya equivale ese consumo.",
   "erro1": "Escribe solo el número del tamaño. Debe ser mayor que cero. Ejemplo: 100.",
   "erro2": "Escribe solo el consumo en kWh. Debe ser mayor que cero. Ejemplo: 200.",
-  "erro3": "El número de casas de la ciudad debe ser mayor que cero. También puedes dejarlo en blanco.",
+  "erro3": "El número de casas de tu ciudad debe ser entero y mayor que cero. Puedes dejarlo en blanco.",
   "ate": "Hasta {n} casas como la tuya",
   "umaCasa": "Menos de dos casas como la tuya. Revisa si la noticia realmente hablaba de MW o GW.",
   "cidadeVezes": "Equivale a unas {n} veces el número de casas de tu ciudad.",
@@ -346,6 +348,7 @@
     "Al menos ya tiene autorización",
     "El gobierno dio permiso para hacerlo. Todavía no sabes si hay un contrato o si ya hay algo funcionando."
    ]
-  }
+  },
+  "entendi": "Interpreté {n} {uni}."
  }
 });

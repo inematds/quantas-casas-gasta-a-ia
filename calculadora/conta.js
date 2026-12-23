@@ -8,6 +8,7 @@
 
   /* "1,5" "1.200" "1,200.5" -> número. Um separador sozinho seguido de 3 dígitos segue o idioma:
      pt: "200,000" = 200 e "1.200" = 1200; en: ao contrário; es: milhar nos dois, porque cada país usa um.
+     Sem idioma, vale milhar nos dois: é assim que se lê a potência, que pode vir de notícia de outro país.
      Inválido -> NaN. */
   function lerNumero(texto, idioma) {
     const s = String(texto == null ? '' : texto).trim().replace(/[\s\u00a0\u202f]/g, '');
@@ -18,6 +19,12 @@
       if (g.test(s)) return Number(s.split(mil).join('').replace(dec, '.'));
     }
     return /^\d+([.,]\d+)?$/.test(s) ? Number(s.replace(',', '.')) : NaN;
+  }
+
+  /* Quantidade de casas: só inteiro, então ponto e vírgula só podem ser milhar. */
+  function lerInteiro(texto) {
+    const n = lerNumero(texto);
+    return Number.isInteger(n) ? n : NaN;
   }
 
   /* Consumo mensal que pede uma segunda olhada (ponto ou vírgula trocados). Só avisa, não impede. */
@@ -66,5 +73,5 @@
       (d === 'autorizado' && (r.funciona === 'naosei' || r.contrato === 'naosei'));
   }
 
-  return { HORAS_MES, lerNumero, casas, vezesCidade, casaDaManchete, arredonda, degrau, soMinimo, foraDoComum };
+  return { HORAS_MES, lerNumero, lerInteiro, casas, vezesCidade, casaDaManchete, arredonda, degrau, soMinimo, foraDoComum };
 });

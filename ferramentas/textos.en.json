@@ -15,7 +15,7 @@
  "c3dica": "If you know how many homes your city has, you can see how many cities like yours would use that much energy.",
  "erro1": "Enter just the number for the size. It must be greater than zero. For example, 100.",
  "erro2": "Enter just the energy use in kWh. It must be greater than zero. For example, 200.",
- "erro3": "Enter a number greater than zero for the homes in your city, or leave it blank.",
+ "erro3": "The number of homes in your city must be a whole number greater than zero. You can leave it blank.",
  "ate": "Up to {n} homes like yours",
  "umaCasa": "Fewer than two homes like yours. Check whether the news story used MW or GW.",
  "cidadeVezes": "That's about {n} times the number of homes in your city.",
@@ -112,5 +112,6 @@
    "At least it’s been approved",
    "The government gave the go-ahead. You don’t yet know whether there’s a contract or anything up and running."
   ]
- }
+ },
+ "entendi": "I read that as {n} {uni}."
 }
