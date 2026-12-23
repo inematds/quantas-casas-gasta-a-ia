@@ -36,7 +36,7 @@ I’m going to paste a news story about an AI data center. Use only what’s in 
 |---|---|
 | A 100 MW AI data center = 100,000 homes. The largest one under construction = 20 times as many. | [International Energy Agency, Energy and AI, 2025](https://www.iea.org/reports/energy-and-ai/executive-summary) |
 | Up to seven years to connect a large data center to the power grid in Northern Virginia | [Data Center Knowledge, August 2024](https://datacenterknowledge.com/energy-power-supply/data-centers-face-seven-year-wait-for-power-hookups-in-virginia) |
-| A solar cell production line costing more than €60 million. Singulus had €48.3 million in sales in 2025. | [Interesting Engineering, November 2026](https://interestingengineering.com/energy/spacex-singulus-hjt-solar-cell-production-line) |
+| A solar cell production line costing more than €60 million. | [Interesting Engineering, November 2026](https://interestingengineering.com/energy/spacex-singulus-hjt-solar-cell-production-line) |
 | Up to 1 million satellites approved | [Via Satellite, November 25, 2026](https://www.satellitetoday.com/connectivity/2026/11/25/fcc-approves-spacexs-1-million-satellite-orbital-data-center-constellation/) |
 | 100 GW in space = 800 GW on Earth | An estimate by [Elon Musk, November 11, 2026](https://teslanorth.com/2026/11/11/musk-space-solar-100gw-800gw-earth/), still unproven |
 
