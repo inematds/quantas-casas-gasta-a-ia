@@ -63,7 +63,8 @@ You need a browser. Running the tests requires Node 20 or later. There are no de
 
 - 730 is the average number of hours in a month (8,760 ÷ 12). The estimate assumes full power the whole time, so it shows the upper limit.
 - The result is rounded to three significant digits. The calculation details show the unrounded value.
-- Periods and commas follow the selected language. In Portuguese, `1.200` means one thousand two hundred and `200,000` means two hundred. English reverses the separators. In Spanish, either separator is accepted for thousands.
+- For the power rating and the homes in your city, `1.000` and `1,000` both mean one thousand in every language, and the screen shows the power it read.
+- For the usage on your bill, periods and commas follow the selected language. In Portuguese, `1.200` means one thousand two hundred and `200,000` means two hundred. English reverses the separators. In Spanish, either separator is accepted for thousands.
 - If you enter less than 10 or more than 5,000 kWh, the calculator asks you to check the number.
 - 100 MW ÷ 100,000 homes works out to 730 kWh per home per month. This works backward from the agency’s comparison, assuming full power.
 

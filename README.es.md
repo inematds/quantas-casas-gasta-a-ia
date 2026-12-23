@@ -66,7 +66,8 @@ Necesitas un navegador. Para las pruebas, necesitas Node 20 o una versión más 
 
 - 730 es el promedio de horas al mes (8.760 ÷ 12). El cálculo supone que todo funciona a plena potencia todo el tiempo y da el máximo.
 - El resultado se redondea a tres cifras. El cálculo detallado muestra el valor sin redondear.
-- El punto y la coma se interpretan según el idioma. En portugués, `1.200` es mil doscientos y `200,000` es doscientos. En inglés es al revés. En español, ambos separadores se interpretan como separadores de miles.
+- En la potencia y en las casas de la ciudad, `1.000` y `1,000` son mil en cualquier idioma, y la pantalla muestra la potencia que entendió.
+- En el consumo de la factura, el punto y la coma se interpretan según el idioma. En portugués, `1.200` es mil doscientos y `200,000` es doscientos. En inglés es al revés. En español, ambos separadores se interpretan como separadores de miles.
 - Si ingresas un consumo menor de 10 o mayor de 5.000 kWh, aparece un aviso para que revises la cifra.
 - 100 MW ÷ 100 mil casas = 730 kWh por casa. Es el cálculo inverso de la comparación de la agencia, suponiendo que todo funciona a plena potencia.
 
@@ -97,9 +98,9 @@ Quién lo hace: 🧠 tú · ⚙️ el programa · 🤖 `claude -p` (no se usa en
 |---|---|---|---|
 | 1 | Encuentra la potencia en MW o GW | la noticia | 🧠 |
 | 2 | Encuentra el consumo en kWh | la factura de luz | 🧠 |
-| 3 | Calcula cuántas casas equivalen | pestaña "Calcular en casas" | ⚙️ |
+| 3 | Calcula cuántas casas equivalen | pestaña "Contar en casas" | ⚙️ |
 | 4 | Separa los hechos de las promesas | pestaña "Hecho o promesa" | 🧠 ⚙️ |
-| 5 | Prepara y envía las preguntas | pestaña "Qué preguntar" | 🧠 ⚙️ |
+| 5 | Prepara y envía las preguntas | pestaña "Preguntas para hacer" | 🧠 ⚙️ |
 | 6 | (mantenimiento) Cambia los textos | `python3 ferramentas/monta_textos.py` | ⚙️ |
 | 7 | (mantenimiento) Ejecuta las pruebas | `node --test tests/*.test.js` | ⚙️ |
 | 8 | (mantenimiento) Publica | `git push` → GitHub Pages (Actions) | ⚙️ |
