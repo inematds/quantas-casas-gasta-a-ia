@@ -1,0 +1,101 @@
+{
+ "titulo": "AI power, counted in homes",
+ "desc": "Enter the size of the data center from the news story and the energy use from your electric bill. Free in your browser.",
+ "voltar": "Back to the guide",
+ "intro": "The news talks about megawatts. Here you can see what that means in homes like yours.",
+ "abaCasas": "Count in homes",
+ "abaPerguntas": "Questions to ask",
+ "abaNoticia": "Fact or promise",
+ "c1": "Size of the data center in the news story",
+ "c1dica": "Look for the number with MW (megawatts) or GW (gigawatts). 1 GW equals 1,000 MW.",
+ "unidade": "Unit",
+ "c2": "Your home's monthly energy use in kWh",
+ "c2dica": "Look for the usage line on your electric bill. Use the number in kWh. The 200 is just an example.",
+ "c3": "Homes in your city (optional)",
+ "c3dica": "If you know how many homes your city has, you can see how many cities like yours would use that much energy.",
+ "erro1": "Enter just the number for the size. It must be greater than zero. For example, 100.",
+ "erro2": "Enter just the energy use in kWh. It must be greater than zero. For example, 200.",
+ "erro3": "Enter a number greater than zero for the homes in your city, or leave it blank.",
+ "ate": "Up to {n} homes like yours",
+ "umaCasa": "Fewer than two homes like yours. Check whether the news story used MW or GW.",
+ "cidadeVezes": "That's about {n} times the number of homes in your city.",
+ "cidadeParte": "That's about {n}% of the homes in your city.",
+ "comoFez": "How we worked it out",
+ "passo1": "Running at {mw} MW for a whole month (730 hours) uses {kwh} kWh.",
+ "passo2": "Divide that by the {casa} kWh your home uses and you get {n} homes.",
+ "teto": "This is the upper limit. It assumes the data center runs at full power day and night. When it runs below that, it uses less.",
+ "arred": "The result is rounded to two significant digits. More digits would make it look more precise than the number in the news story.",
+ "copiar": "Copy the result",
+ "copiado": "Copied.",
+ "copieMao": "Select the text above and copy it.",
+ "resumo": "A {pot} {uni} data center could use as much energy as up to {n} homes like mine ({casa} kWh per month). Try it with your own bill: {link}",
+ "exemplos": "Try an example",
+ "ex1": "Large AI data center (100 MW)",
+ "ex2": "Ten times as big (1 GW)",
+ "ex3": "The goal in space (100 GW)",
+ "ex3nota": "100 GW is Elon Musk's goal for space. None of it is in orbit.",
+ "pIntro": "Choose what you want to ask city hall, a city council member, or the company. Then copy the message.",
+ "local": "City or project name (optional)",
+ "perguntas": [
+  "What is the project's total power capacity in MW, and how much will come online in the first phase?",
+  "Where will the power come from, and has the grid connection been approved?",
+  "Who pays for the grid upgrades? Will the company pay, or will everyone pay through their electric bill?",
+  "What happens to the data center if the area runs short of power? Will it cut its use?",
+  "How much water does cooling use each day, and where does it come from?",
+  "How many jobs will remain after construction is done?",
+  "What tax break will the company get, and for how many years?",
+  "Where can I read the contract and the impact study?"
+ ],
+ "pAbre": "Hello. I read about the data center project{local} and would like to ask a few questions:",
+ "pLocal": " in {local}",
+ "pFecha": "Could you reply in writing or tell me where I can find this information? Thank you.",
+ "pNenhuma": "Choose at least one question.",
+ "pCopiar": "Copy the message",
+ "nIntro": "Think about the news story you read and answer three questions.",
+ "sim": "Yes",
+ "nao": "No",
+ "naosei": "I don't know",
+ "n1": "Is what the story describes already up and running?",
+ "n2": "Is there a signed order or contract with a delivery date?",
+ "n3": "Has the government approved it?",
+ "nFalta": "Answer all three questions to see the result.",
+ "nRes": {
+  "funcionando": [
+   "Up and running",
+   "You can now ask for actual measurements of how much energy it uses and how much it delivers."
+  ],
+  "contratado": [
+   "Ordered",
+   "Someone signed and will pay for it, but it isn't running yet. Note the delivery date and check back then."
+  ],
+  "autorizado": [
+   "Approved only",
+   "Approval gives someone permission to go ahead. The number usually shows the maximum allowed. Check what was actually ordered."
+  ],
+  "anunciado": [
+   "Just an announcement for now",
+   "You found no sign that it's running, under contract, or approved. Treat the number as the announcer's estimate."
+  ]
+ },
+ "nNaosei": "You chose \"I don't know.\" Look up that information before sharing the story.",
+ "nEx": "How the AI-in-space plan breaks down",
+ "nLinhas": [
+  [
+   "Solar cell production line",
+   "Ordered",
+   "The order is worth more than 60 million euros. The first line arrives in Texas in 2027."
+  ],
+  [
+   "Up to 1 million satellites",
+   "Approved",
+   "That's the maximum the US government allowed in November 2026. None are in orbit."
+  ],
+  [
+   "100 GW in space gives you 800 GW on Earth",
+   "Announcement",
+   "That's Elon Musk's estimate. It still needs to be proven."
+  ]
+ ],
+ "rodape": "The calculator runs in your browser. Nothing you type is sent anywhere.",
+ "gratis": "Free online at inema.club."
+}

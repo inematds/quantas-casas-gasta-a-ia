@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantas casas gasta a IA?</title>
+<meta name="description" content="Digite o tamanho do data center da notícia e o consumo da sua conta de luz. Grátis, no navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c10;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#a3a3af;--amb:#FACC15;--fill:#FACC15;--sky:#38bdf8;--pro:#cbd5e1;--ok:#4ade80;--bad:#f87171}
+body.light{--bg:#f6f7f9;--card:#fff;--line:#d9dce5;--txt:#1a1a22;--mut:#5b5b68;--amb:#854d0e;--sky:#0369a1;--pro:#b45309;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+.topo{border-bottom:1px solid var(--line)}
+.topo .w{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding-top:12px;padding-bottom:12px;font:600 .88rem Sora,sans-serif}
+.topo a{text-decoration:none;color:var(--txt)}.topo .in{color:var(--sky)}.topo .pro{color:var(--pro)}
+.topo .fim{margin-left:auto;display:flex;gap:6px;align-items:center}
+.topo .fim a,.topo .fim button{min-height:36px;min-width:36px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mut);font:600 .8rem Sora,sans-serif;cursor:pointer;padding:0 8px}
+.topo .fim a.on{color:#1a1206;background:var(--fill);border-color:var(--fill)}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);margin:28px 0 10px}h2{font-size:1.3rem;margin:0 0 8px}h3{font-size:1.02rem;margin:22px 0 6px}
+.mut{color:var(--mut)}p{margin:0 0 12px}
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.abas button,.op{min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:10px;padding:9px 14px;font:600 .95rem Sora,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.abas button[aria-pressed=true],.op[aria-pressed=true]{border-color:var(--fill);box-shadow:inset 0 0 0 1px var(--fill)}
+.cx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:0 0 18px}
+.btn{min-height:48px;border:0;border-radius:10px;background:var(--fill);color:#1a1206;font:800 1rem Sora,sans-serif;padding:10px 20px;cursor:pointer}
+.btn.g{background:none;color:var(--txt);border:1px solid var(--line);font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.linha{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.msg{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-wrap:anywhere;font-size:.94rem;user-select:all}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+code{font:700 1.05rem "JetBrains Mono",monospace;overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;font-size:.93rem;color:var(--mut)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.campo{margin:0 0 18px}.campo label{font:600 1rem Sora,sans-serif;display:block;margin-bottom:6px}
+.campo input,.campo select{min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--txt);font:500 1.1rem Inter,sans-serif;padding:8px 12px;width:100%}
+.campo .par{display:grid;grid-template-columns:1fr 104px;gap:10px}.campo small{display:block;margin-top:6px;color:var(--mut);font-size:.9rem}
+.erro{color:var(--bad);font-weight:600;margin:6px 0 0}.grande{font:800 clamp(1.6rem,7vw,2.5rem)/1.15 Sora,sans-serif;color:var(--amb);margin:0 0 10px;overflow-wrap:anywhere}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.check input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--fill)}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font:600 1rem Sora,sans-serif;padding:0;margin-bottom:8px}
+.msg{white-space:pre-wrap}.caso{border-top:1px solid var(--line);padding:13px 0}.caso b{display:block}.caso em{font-style:normal;font-weight:600;color:var(--amb)}
+details{margin:14px 0}summary{cursor:pointer;font-weight:600;min-height:32px}
+</style>
+</head>
+<body>
+<div class="topo"><div class="w">
+  <a id="guia" href="../guia/">← <span data-t="voltar"></span></a>
+  <a class="in" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a><span aria-hidden="true">-</span><a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  <span class="fim"><a data-l="pt">PT</a><a data-l="en">EN</a><a data-l="es">ES</a><button id="tema" type="button" aria-label="Tema / Theme">◐</button></span>
+</div></div>
+<main class="w">
+<h1 data-t="titulo"></h1>
+<p class="mut" data-t="intro"></p>
+<div class="abas"><button type="button" data-ver="casas" data-t="abaCasas"></button><button type="button" data-ver="perguntas" data-t="abaPerguntas"></button><button type="button" data-ver="noticia" data-t="abaNoticia"></button></div>
+
+<section id="casas">
+<div class="cx">
+<div class="campo"><label for="pot" data-t="c1"></label><div class="par"><input id="pot" inputmode="decimal" autocomplete="off" value="100" aria-describedby="d1 e1"><select id="uni"><option>MW</option><option>GW</option></select></div><small id="d1" data-t="c1dica"></small><p class="erro" id="e1" hidden data-t="erro1"></p></div>
+<div class="campo"><label for="kwh" data-t="c2"></label><input id="kwh" inputmode="decimal" autocomplete="off" value="200" aria-describedby="d2 e2"><small id="d2" data-t="c2dica"></small><p class="erro" id="e2" hidden data-t="erro2"></p></div>
+<div class="campo"><label for="cid" data-t="c3"></label><input id="cid" inputmode="numeric" autocomplete="off" aria-describedby="d3 e3"><small id="d3" data-t="c3dica"></small><p class="erro" id="e3" hidden data-t="erro3"></p></div>
+</div>
+<div class="cx" id="res"><div aria-live="polite"><p class="grande" id="rN"></p><p id="rC"></p></div>
+<p data-t="teto"></p>
+<details><summary data-t="comoFez"></summary><p id="p1"></p><p id="p2"></p><p class="mut" data-t="arred"></p></details>
+<p class="msg" id="rMsg"></p><div class="linha"><button class="btn" type="button" data-copia="rMsg" data-t="copiar"></button></div><p class="ok" role="status"></p></div>
+<h2 data-t="exemplos"></h2>
+<div class="linha"><button class="op" type="button" data-ex="100,MW" data-t="ex1"></button><button class="op" type="button" data-ex="1,GW" data-t="ex2"></button><button class="op" type="button" data-ex="100,GW" data-t="ex3"></button></div>
+<p class="mut" data-t="ex3nota"></p>
+</section>
+
+<section id="perguntas" hidden><div class="cx">
+<p data-t="pIntro"></p>
+<div class="campo"><label for="local" data-t="local"></label><input id="local" autocomplete="off" maxlength="80"></div>
+<div id="lista"></div></div>
+<div class="cx"><p class="msg" id="pMsg"></p><div class="linha"><button class="btn" type="button" data-copia="pMsg" id="pBtn" data-t="pCopiar"></button></div><p class="ok" role="status"></p></div>
+</section>
+
+<section id="noticia" hidden><div class="cx"><p data-t="nIntro"></p><div id="nPerg"></div>
+<div aria-live="polite"><p class="grande" id="nT"></p><p id="nD"></p><p class="mut" id="nS"></p></div></div>
+<h2 data-t="nEx"></h2><div class="cx" id="nLin"></div>
+</section>
+<p class="foot"><span data-t="rodape"></span> <span data-t="gratis"></span></p>
+</main>
+<script src="conta.js"></script><script src="textos.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var q=new URLSearchParams(location.search),L=q.get('lang');if(!TEXTOS[L])L='pt';
+var ABAS=['casas','perguntas','noticia'],ver=ABAS.indexOf(q.get('ver'))>=0?q.get('ver'):'casas';
+var T=TEXTOS[L],LOC={pt:'pt-BR',en:'en-US',es:'es-419'}[L],resp={},CHAVES=['funciona','contrato','licenca'];
+/* espanhol: agrupa com ponto a partir de 1.000, igual nas três línguas */
+var ES={useGrouping:L==='es'?'always':true,maximumFractionDigits:3};
+function num(n){return new Intl.NumberFormat(L==='es'?'es-ES':LOC,ES).format(n)}
+function poe(m,o){return m.replace(/\{(\w+)\}/g,function(_,k){return o[k]})}
+function el(t,txt,c){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e}
+document.documentElement.lang=LOC;document.title=T.titulo;$('meta[name=description]').content=T.desc;
+$$('[data-t]').forEach(function(e){e.textContent=T[e.dataset.t]});
+$('#uni').setAttribute('aria-label',T.unidade);
+$('#guia').href='../guia/'+(L==='pt'?'':L+'/');
+function rota(l,v){return '?lang='+l+'&ver='+v}
+function mostra(v){ver=v;ABAS.forEach(function(a){$('#'+a).hidden=a!==v});
+ $$('[data-ver]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.ver===v)});
+ $$('[data-l]').forEach(function(a){a.href=rota(a.dataset.l,v);a.classList.toggle('on',a.dataset.l===L)});
+ try{history.replaceState(null,'',rota(L,v))}catch(e){}}
+$$('[data-ver]').forEach(function(b){b.onclick=function(){mostra(b.dataset.ver)}});
+function limpaAviso(){$$('[role=status]').forEach(function(s){s.textContent=''})}
+
+function conta(){limpaAviso();
+ var pot=CONTA.lerNumero($('#pot').value),kwh=CONTA.lerNumero($('#kwh').value),ct=$('#cid').value.trim(),cid=ct?CONTA.lerNumero(ct):0,uni=$('#uni').value;
+ var e1=!(pot>0),e2=!(kwh>0),e3=!!ct&&!(cid>0);
+ [[e1,'#e1','#pot'],[e2,'#e2','#kwh'],[e3,'#e3','#cid']].forEach(function(x){$(x[1]).hidden=!x[0];$(x[2]).setAttribute('aria-invalid',x[0])});
+ var r=e1||e2?null:CONTA.casas(pot,uni,kwh);$('#res').hidden=!r;if(!r)return;
+ var n=num(CONTA.arredonda(r.casas)),pouca=r.casas<2;
+ $('#rN').textContent=pouca?T.umaCasa:poe(T.ate,{n:n});
+ var v=e3?null:CONTA.vezesCidade(r.casas,cid);
+ $('#rC').textContent=v===null||pouca?'':v>=1?poe(T.cidadeVezes,{n:num(CONTA.arredonda(v))}):poe(T.cidadeParte,{n:num(CONTA.arredonda(v*100))});
+ $('#p1').textContent=poe(T.passo1,{mw:num(r.mw),kwh:num(Math.round(r.kwhMes))});
+ $('#p2').textContent=poe(T.passo2,{casa:num(kwh),n:num(Math.round(r.casas))});
+ $('#rMsg').textContent=poe(T.resumo,{pot:num(pot),uni:uni,n:n,casa:num(kwh),link:'https://inematds.github.io/quantas-casas-gasta-a-ia/calculadora/?lang='+L});
+ $('#rMsg').hidden=pouca;$('[data-copia=rMsg]').hidden=pouca;}
+['#pot','#uni','#kwh','#cid'].forEach(function(s){$(s).addEventListener('input',conta)});
+$$('[data-ex]').forEach(function(b){b.onclick=function(){var x=b.dataset.ex.split(',');$('#pot').value=x[0];$('#uni').value=x[1];conta();$('#res').scrollIntoView({block:'nearest'})}});
+
+T.perguntas.forEach(function(p,i){var l=el('label',null,'check'),c=el('input');c.type='checkbox';c.checked=i<3;c.onchange=carta;l.append(c,el('span',p));$('#lista').append(l)});
+function carta(){limpaAviso();var m=$$('#lista input').map(function(c,i){return c.checked?T.perguntas[i]:null}).filter(Boolean),lo=$('#local').value.trim();
+ $('#pBtn').hidden=!m.length;
+ $('#pMsg').textContent=m.length?[poe(T.pAbre,{local:lo?poe(T.pLocal,{local:lo}):''})].concat(m.map(function(x,i){return (i+1)+'. '+x}),T.pFecha).join('\n\n'):T.pNenhuma}
+$('#local').addEventListener('input',carta);
+
+CHAVES.forEach(function(k,i){var f=el('fieldset');f.append(el('legend',T['n'+(i+1)]));var d=el('div',null,'linha');d.style.margin='0';
+ ['sim','nao','naosei'].forEach(function(r){var b=el('button',T[r],'op');b.type='button';b.setAttribute('aria-pressed',false);b.onclick=function(){resp[k]=r;[].forEach.call(d.children,function(x){x.setAttribute('aria-pressed',x===b)});noticia()};d.append(b)});
+ f.append(d);$('#nPerg').append(f)});
+function noticia(){var ok=CHAVES.every(function(k){return resp[k]}),r=ok?T.nRes[CONTA.degrau(resp)]:['',T.nFalta];
+ $('#nT').textContent=r[0];$('#nD').textContent=r[1];$('#nS').textContent=ok&&CHAVES.some(function(k){return resp[k]==='naosei'})?T.nNaosei:''}
+T.nLinhas.forEach(function(x){var d=el('div',null,'caso');d.append(el('b',x[0]),el('em',x[1]),el('div',x[2]));$('#nLin').append(d)});
+
+$$('[data-copia]').forEach(function(b){b.onclick=function(){var s=b.parentNode.nextElementSibling,t=$('#'+b.dataset.copia).textContent;
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){s.textContent=T.copiado},function(){s.textContent=T.copieMao})}});
+function tema(v){document.body.classList.toggle('light',v==='light')}
+try{tema(localStorage.getItem('theme'))}catch(e){}
+$('#tema').onclick=function(){var v=document.body.classList.contains('light')?'dark':'light';tema(v);try{localStorage.setItem('theme',v)}catch(e){}};
+conta();carta();noticia();mostra(ver);
+})();
+</script>
+</body>
+</html>

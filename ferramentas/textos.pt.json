@@ -1,0 +1,101 @@
+{
+ "titulo": "Quantas casas gasta a IA?",
+ "desc": "Digite o tamanho do data center da notícia e o consumo da sua conta de luz. Grátis, no navegador.",
+ "voltar": "Voltar ao guia",
+ "intro": "Uma notícia fala em megawatts. Aqui ela vira casas como a sua.",
+ "abaCasas": "Contar em casas",
+ "abaPerguntas": "Perguntas para fazer",
+ "abaNoticia": "Fato ou promessa",
+ "c1": "Tamanho do data center na notícia",
+ "c1dica": "Procure o número com MW (megawatts) ou GW (gigawatts). 1 GW são 1.000 MW.",
+ "unidade": "Unidade",
+ "c2": "Consumo da sua casa por mês, em kWh",
+ "c2dica": "Está na conta de luz, na linha de consumo. É o número em kWh, não o valor em dinheiro. O 200 é só um exemplo.",
+ "c3": "Casas da sua cidade (opcional)",
+ "c3dica": "Se você souber quantas casas a cidade tem, a conta mostra quantas cidades cabem.",
+ "erro1": "Digite só o número do tamanho, maior que zero. Exemplo: 100.",
+ "erro2": "Digite só o consumo em kWh, maior que zero. Exemplo: 200.",
+ "erro3": "O número de casas da cidade precisa ser maior que zero. Pode deixar em branco.",
+ "ate": "Até {n} casas como a sua",
+ "umaCasa": "Menos de duas casas como a sua. Confira se a notícia falava mesmo em MW ou GW.",
+ "cidadeVezes": "Dá cerca de {n} vezes as casas da sua cidade.",
+ "cidadeParte": "Dá cerca de {n}% das casas da sua cidade.",
+ "comoFez": "Como a conta foi feita",
+ "passo1": "{mw} MW ligados o mês inteiro (730 horas) gastam {kwh} kWh.",
+ "passo2": "Dividido pelos {casa} kWh da sua casa, dá {n} casas.",
+ "teto": "É o teto: supõe o data center ligado na potência inteira, dia e noite. Quando trabalha abaixo disso, ele gasta menos.",
+ "arred": "O resultado é arredondado para dois algarismos. Mais casas decimais dariam uma precisão que o número da notícia não tem.",
+ "copiar": "Copiar o resultado",
+ "copiado": "Copiado.",
+ "copieMao": "Selecione o texto acima e copie.",
+ "resumo": "Um data center de {pot} {uni} pode gastar a energia de até {n} casas como a minha ({casa} kWh por mês). Faça a conta com a sua: {link}",
+ "exemplos": "Experimente um exemplo",
+ "ex1": "Data center grande de IA: 100 MW",
+ "ex2": "Dez vezes maior: 1 GW",
+ "ex3": "A meta no espaço: 100 GW",
+ "ex3nota": "Os 100 GW são uma meta de Elon Musk para o espaço. Nada disso está em órbita.",
+ "pIntro": "Marque o que você quer perguntar à prefeitura, ao vereador ou à empresa. No fim, copie a mensagem pronta.",
+ "local": "Nome da cidade ou do projeto (opcional)",
+ "perguntas": [
+  "Qual é a potência total do projeto, em MW, e quanto entra já na primeira fase?",
+  "De onde vem a energia, e a ligação com a rede já foi aprovada?",
+  "Quem paga as obras na rede elétrica: a empresa ou todos na conta de luz?",
+  "O que acontece com o data center se faltar energia na região? Ele reduz o consumo?",
+  "Quanta água o resfriamento usa por dia, e de onde ela vem?",
+  "Quantos empregos ficam depois da obra pronta?",
+  "Que desconto de imposto a empresa recebe, e por quantos anos?",
+  "Onde o contrato e o estudo de impacto podem ser lidos?"
+ ],
+ "pAbre": "Olá. Li sobre o projeto de data center{local} e gostaria de saber:",
+ "pLocal": " em {local}",
+ "pFecha": "Podem me responder por escrito ou dizer onde encontro essas informações? Obrigado.",
+ "pNenhuma": "Marque pelo menos uma pergunta.",
+ "pCopiar": "Copiar a mensagem",
+ "nIntro": "Pense na notícia que você leu e responda três perguntas.",
+ "sim": "Sim",
+ "nao": "Não",
+ "naosei": "Não sei",
+ "n1": "O que ela descreve já está funcionando hoje?",
+ "n2": "Existe pedido ou contrato assinado, com data de entrega?",
+ "n3": "O governo já autorizou?",
+ "nFalta": "Responda às três perguntas para ver o resultado.",
+ "nRes": {
+  "funcionando": [
+   "Já funciona",
+   "Agora dá para pedir o número medido: quanto gasta e quanto entrega de verdade."
+  ],
+  "contratado": [
+   "Está encomendado",
+   "Alguém assinou e vai pagar, mas ainda não funciona. Guarde a data de entrega e confira nesse dia."
+  ],
+  "autorizado": [
+   "Só tem autorização",
+   "Autorizar é deixar fazer, não é fazer. O número costuma ser o máximo permitido, não o que foi comprado."
+  ],
+  "anunciado": [
+   "Por enquanto, é anúncio",
+   "Você não achou nada funcionando, assinado ou autorizado. Trate o número como a conta de quem anunciou."
+  ]
+ },
+ "nNaosei": "Você marcou \"Não sei\". Procure essa informação antes de passar a notícia adiante.",
+ "nEx": "O plano da IA no espaço, separado assim",
+ "nLinhas": [
+  [
+   "Linha de fábrica de células solares",
+   "Encomendada",
+   "Mais de 60 milhões de euros num pedido. A primeira linha chega ao Texas em 2027."
+  ],
+  [
+   "Até 1 milhão de satélites",
+   "Autorizado",
+   "É o máximo que o governo americano permitiu em novembro de 2026. Nenhum está em órbita."
+  ],
+  [
+   "100 GW no espaço rendem 800 GW na Terra",
+   "Anúncio",
+   "É a conta de Elon Musk. Ainda falta provar."
+  ]
+ ],
+ "rodape": "A conta roda no seu navegador. Nada do que você digita é enviado.",
+ "gratis": "Grátis no inema.club, direto na internet."
+}

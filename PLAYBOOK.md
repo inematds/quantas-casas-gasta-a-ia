@@ -1,0 +1,59 @@
+# Playbook: construir a calculadora do zero
+
+Da pasta vazia à calculadora no ar. Sem dependências: HTML, JavaScript puro e os testes que já vêm no Node.
+
+## 1. Pastas
+
+```text
+quantas-casas-gasta-a-ia/
+├── calculadora/
+│   ├── index.html      a tela (três abas)
+│   ├── conta.js        a lógica, sem tela
+│   └── textos.js       textos PT/EN/ES (gerado)
+├── ferramentas/
+│   ├── textos.pt.json  textos (um arquivo por idioma)
+│   └── monta_textos.py junta os três em calculadora/textos.js
+└── tests/conta.test.js
+```
+
+## 2. A lógica (`calculadora/conta.js`)
+
+| Função | O que faz |
+|---|---|
+| `lerNumero(texto)` | lê `1,5`, `1.5`, `1.200` e `1,200.5`; devolve NaN se não for número |
+| `casas(potencia, unidade, kwhMes)` | MW × 1.000 × 730 ÷ consumo; `null` com valor inválido |
+| `vezesCidade(casas, casasCidade)` | quantas vezes o total de casas da cidade |
+| `casaDaManchete(mw, casas)` | o consumo por casa que está por trás de "X MW = N casas" |
+| `arredonda(n)` | dois algarismos com sentido |
+| `degrau(respostas)` | funcionando, contratado, autorizado ou anunciado |
+
+Decisões que importam:
+
+- **O consumo é o da pessoa.** Uma média nacional esconderia que a casa das notícias costuma ser de outro país.
+- **Sempre "até".** A conta supõe potência máxima o mês inteiro.
+- **"Não sei" não sobe degrau.** Só um "sim" conta.
+- **O que a pessoa digita entra na tela por `textContent`**, nunca como HTML.
+
+## 3. Pedido para construir com a IA
+
+```text
+Crie uma calculadora de navegador sem dependências em calculadora/index.html, com a lógica separada em calculadora/conta.js (funciona no navegador e no Node). Três abas: (1) recebe a potência de um data center em MW ou GW e o consumo mensal da casa em kWh, e mostra "até N casas como a sua" com a conta aberta: MW × 1.000 × 730 ÷ kWh; (2) oito perguntas para marcar, que viram uma mensagem para copiar; (3) três perguntas (já funciona? tem contrato com data? o governo autorizou?) que devolvem o degrau mais alto com "sim". Escreva os testes primeiro: 100 MW com 200 kWh dá 365.000 casas; 1 GW é igual a 1.000 MW; "1.200" e "1,200" são mil e duzentos; zero, negativo e texto não geram resultado.
+```
+
+## 4. Testar
+
+```bash
+node --test tests/*.test.js     # esperado: pass 11, fail 0
+python3 -m http.server 8000     # abra http://localhost:8000/calculadora/
+```
+
+Na tela: digite 100 MW e 200 kWh e confira "Até 370.000 casas como a sua". Apague um campo e veja o aviso.
+
+## 5. Mudar textos
+
+Edite `ferramentas/textos.pt.json` (e `en`, `es`) e rode `python3 ferramentas/monta_textos.py`.
+
+## 6. Publicar
+
+Repositório público no GitHub com Pages por Actions (`.github/workflows/pages.yml`). Cada `git push` na `main` publica
+a calculadora e o guia. Não há agendamento.
